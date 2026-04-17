@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Milhar Premiado TNF | Palpites com Estilo ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 30%, #0b0f2a, #030617);
+            font-family: 'Poppins', 'Segoe UI', system-ui, 'Arial', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* fundo com partículas animadas (efeito de sorte) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#ffd96620 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* container principal com vidro e brilho */
+        .card-sorte {
+            background: rgba(10, 20, 45, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 64px 48px 64px 48px;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 200, 50, 0.2) inset, 0 0 20px rgba(255, 215, 0, 0.3);
+            max-width: 650px;
+            width: 100%;
+            padding: 2rem 1.8rem;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        /* cabeçalho incrível */
+        .titulo-principal {
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(135deg, #FFE6A3, #FFB347, #FF7E05);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .titulo-principal span {
+            font-size: 2.6rem;
+            filter: drop-shadow(0 4px 6px gold);
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #FFE6B0;
+            font-weight: 500;
+            background: rgba(0, 0, 0, 0.4);
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 1.8rem auto;
+            padding: 0.4rem 1.8rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            font-size: 1rem;
+            border: 1px solid #ffc85780;
+        }
+
+        /* grupo de entrada */
+        .input-group {
+            background: rgba(255, 248, 225, 0.1);
+            border-radius: 60px;
+            padding: 0.3rem 0.3rem 0.3rem 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            transition: all 0.2s;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            font-size: 1.2rem;
+            background: #ffb34730;
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: #FFE3A4;
+        }
+
+        #milhar {
+            flex: 2;
+            min-width: 160px;
+            background: #0b1120;
+            border: 2px solid #FFC857;
+            padding: 14px 18px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 50px;
+            color: #FFE5A3;
+            font-family: monospace;
+            letter-spacing: 2px;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        #milhar:focus {
+            border-color: #FFA500;
+            box-shadow: 0 0 12px #FFB347;
+            background: #000000aa;
+            color: #fff2cc;
+        }
+
+        /* botão mágico */
+        .btn-luxo {
+            background: linear-gradient(95deg, #f5b042, #ffd966, #f5a623);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            font-family: inherit;
+            color: #1f2a3e;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3), 0 0 8px gold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-luxo:hover {
+            transform: scale(1.02);
+            background: linear-gradient(95deg, #ffb347, #ffe69e, #ffae42);
+            box-shadow: 0 10px 22px black;
+            color: #010101;
+        }
+
+        .btn-luxo:active {
+            transform: scale(0.98);
+        }
+
+        /* área de resultado premium */
+        .result-premium {
+            background: linear-gradient(145deg, #07112ed9, #01071cd9);
+            backdrop-filter: blur(10px);
+            border-radius: 48px;
+            margin-top: 2rem;
+            padding: 1.8rem 1.2rem;
+            border: 1px solid rgba(255, 200, 100, 0.7);
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .milhar-destaque {
+            font-size: 2rem;
+            font-weight: 800;
+            background: #00000055;
+            display: inline-block;
+            padding: 0.2rem 1.6rem;
+            border-radius: 60px;
+            letter-spacing: 4px;
+            color: #FFD966;
+            text-shadow: 0 0 8px orange;
+            font-family: monospace;
+            margin-bottom: 20px;
+            border: 1px dashed gold;
+        }
+
+        .legenda-bichos {
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: #ffb34733;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            color: #ffde9c;
+        }
+
+        .grid-bichos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .card-bicho {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 0.9rem 1.6rem;
+            min-width: 170px;
+            text-align: center;
+            transition: all 0.2s;
+            border-left: 6px solid #ffb347;
+            border-right: 2px solid #ffb34755;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-bicho:hover {
+            transform: translateY(-6px);
+            background: rgba(0, 0, 0, 0.8);
+            border-left-width: 8px;
+            border-color: #FFD966;
+        }
+
+        .bicho-emoji {
+            font-size: 2.6rem;
+            display: block;
+            margin-bottom: 8px;
+            filter: drop-shadow(2px 4px 6px black);
+        }
+
+        .bicho-nome {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #FFF3CF;
+            letter-spacing: 1px;
+        }
+
+        .bicho-grupo {
+            font-size: 0.9rem;
+            background: #ffb34740;
+            border-radius: 60px;
+            padding: 4px 12px;
+            display: inline-block;
+            margin-top: 8px;
+            font-weight: bold;
+            color: #FFE0A3;
+        }
+
+        .mensagem-fortune {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #c5e0ff;
+            background: #00000060;
+            border-radius: 60px;
+            padding: 8px;
+            display: inline-block;
+            width: auto;
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            opacity: 0.7;
+            text-align: center;
+            color: #FFE3AA;
+        }
+
+        @media (max-width: 550px) {
+            .card-sorte {
+                padding: 1.5rem;
+            }
+            .titulo-principal {
+                font-size: 1.7rem;
+            }
+            .card-bicho {
+                min-width: 140px;
+                padding: 0.7rem 1rem;
+            }
+            .bicho-nome {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-sorte">
+    <div class="titulo-principal">
+        <span>🎲</span> MILHAR PREMIADA <span>🏆</span>
+        <span>✨ TNF</span>
+    </div>
+    <div style="text-align: center;">
+        <div class="subtitulo">
+            ⚡ 4 Bichos fortes + estratégia oficial ⚡
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>🔢 MILHAR:</label>
+        <input type="number" id="milhar" placeholder="ex: 1234" inputmode="numeric" value="5713">
+    </div>
+
+    <div style="text-align: center; margin-bottom: 0.5rem;">
+        <button class="btn-luxo" onclick="gerarPalpiteTNF()">
+            ✨ GERAR PALPITE TNF ✨
+        </button>
+    </div>
+
+    <div class="result-premium" id="resultadoPainel">
+        <!-- conteúdo inicial exemplo para não ficar vazio -->
+        <div style="opacity: 0.9;">
+            <span class="legenda-bichos">🎯 AGUARDANDO MILHAR 🎯</span>
+            <div class="grid-bichos" style="justify-content: center;">
+                <div class="card-bicho">
+                    <div class="bicho-emoji">🐎</div>
+                    <div class="bicho-nome">Cavalo</div>
+                    <div class="bicho-grupo">Grupo 11</div>
+                </div>
+                <div class="card-bicho">
+                    <div class="bicho-emoji">🦁</div>
+                    <div class="bicho-nome">Leão</div>
+                    <div class="bicho-grupo">Grupo 16</div>
+                </div>
+            </div>
+            <div class="mensagem-fortune">💎 Digite uma milhar e clique em GERAR 💎</div>
+        </div>
+    </div>
+    <footer>
+        🌟 Método TNF (Técnica de Variações & Grupo por Dezena) 🌟<br>
+        Milhar +1, -1, espelhada + milhar base → Bichos da sorte!
+    </footer>
+</div>
+
+<script>
+    // ======================= TABELA OFICIAL DOS BICHOS =======================
+    // 25 grupos conforme jogo do bicho (1 a 25)
+    const bichosCompletos = [
+        { nome: "Avestruz", emoji: "🐦", grupo: 1 },
+        { nome: "Águia", emoji: "🦅", grupo: 2 },
+        { nome: "Burro", emoji: "🐴", grupo: 3 },
+        { nome: "Borboleta", emoji: "🦋", grupo: 4 },
+        { nome: "Cachorro", emoji: "🐶", grupo: 5 },
+        { nome: "Cabra", emoji: "🐐", grupo: 6 },
+        { nome: "Carneiro", emoji: "🐑", grupo: 7 },
+        { nome: "Camelo", emoji: "🐪", grupo: 8 },
+        { nome: "Cobra", emoji: "🐍", grupo: 9 },
+        { nome: "Coelho", emoji: "🐰", grupo: 10 },
+        { nome: "Cavalo", emoji: "🐎", grupo: 11 },
+        { nome: "Elefante", emoji: "🐘", grupo: 12 },
+        { nome: "Galo", emoji: "🐓", grupo: 13 },
+        { nome: "Gato", emoji: "🐱", grupo: 14 },
+        { nome: "Jacaré", emoji: "🐊", grupo: 15 },
+        { nome: "Leão", emoji: "🦁", grupo: 16 },
+        { nome: "Macaco", emoji: "🐒", grupo: 17 },
+        { nome: "Porco", emoji: "🐷", grupo: 18 },
+        { nome: "Pavão", emoji: "🦚", grupo: 19 },
+        { nome: "Peru", emoji: "🦃", grupo: 20 },
+        { nome: "Touro", emoji: "🐂", grupo: 21 },
+        { nome: "Tigre", emoji: "🐅", grupo: 22 },
+        { nome: "Urso", emoji: "🐻", grupo: 23 },
+        { nome: "Veado", emoji: "🦌", grupo: 24 },
+        { nome: "Vaca", emoji: "🐄", grupo: 25 }
+    ];
+
+    // Mapeamento rápido por número do grupo (1-25)
+    const mapaGrupo = {};
+    bichosCompletos.forEach(b => { mapaGrupo[b.grupo] = b; });
+
+    // Função principal: pega o grupo correto baseado nas dezenas finais da milhar
+    // Regra: pega os dois últimos dígitos (dezena) - se dezena == 0, considerar 100
+    // Grupo = ceil(dezena / 4)
+    function obterGrupoPorMilhar(numeroMilhar) {
+        let milharAbs = Math.abs(numeroMilhar);
+        let dezena = milharAbs % 100;
+        if (dezena === 0) dezena = 100;
+        let grupo = Math.ceil(dezena / 4);
+        // garantir limite entre 1 e 25
+        if (grupo < 1) grupo = 1;
+        if (grupo > 25) grupo = 25;
+        return grupo;
+    }
+
+    // Gera variações inteligentes (estratégia TNF aprimorada)
+    // Mantém a lógica original: milhar base, +1, -1, reverso (espelho)
+    // também adicionamos uma quinta variação de segurança? Mas mantendo o padrão 4 bichos únicos
+    function gerarVariacoesTNF(milharOriginal) {
+        let base = milharOriginal;
+        // garantir valor inteiro positivo para variações
+        let v1 = base;
+        let v2 = base + 1;
+        let v3 = base - 1;
+        // reverso (espelho): inverter string
+        let strBase = Math.abs(base).toString().padStart(4, '0');
+        let reversoStr = strBase.split('').reverse().join('');
+        let v4 = parseInt(reversoStr, 10);
+        
+        // array com as 4 apostas (valores numéricos)
+        let variacoes = [v1, v2, v3, v4];
+        
+        // tratamento para números negativos: módulo e manter coerência (milhar não negativa)
+        let variacoesLimpa = variacoes.map(v => {
+            let valor = Math.abs(v);
+            // se o valor tiver menos de 4 dígitos, não tem problema, mas a dezena final é calculada pelo módulo 100
+            return valor;
+        });
+        
+        return variacoesLimpa;
+    }
+
+    // Gera os bichos a partir das variações, sem repetir grupos
+    function obterBichosUnicosTNF(milharInput) {
+        let milharNum = parseInt(milharInput, 10);
+        if (isNaN(milharNum)) milharNum = 0;
+        
+        let variacoes = gerarVariacoesTNF(milharNum);
+        
+        let gruposSet = new Set();
+        let bichosResult = [];
+        
+        for (let valor of variacoes) {
+            let grupoNum = obterGrupoPorMilhar(valor);
+            gruposSet.add(grupoNum);
+        }
+        
+        // Converter grupos únicos em objetos dos bichos (mantendo ordem de inserção aproximada)
+        let gruposArray = Array.from(gruposSet);
+        for (let grp of gruposArray) {
+            if (mapaGrupo[grp]) {
+                bichosResult.push(mapaGrupo[grp]);
+            } else {
+                // fallback
+                bichosResult.push({ nome: "Misterioso", emoji: "🎲", grupo: grp });
+            }
+        }
+        
+        // Se por algum motivo não tiver 4 bichos (ex: repetições extremas), complementar com base+2 para manter 4
+        // Mas a regra TNF geralmente mostra até 4; se houver menos, adicionamos um bicho extra relacionado
+        if (bichosResult.length < 4) {
+            let grupoExtra = obterGrupoPorMilhar(milharNum + 13);
+            if (!gruposSet.has(grupoExtra) && bichosResult.length < 4) {
+                if (mapaGrupo[grupoExtra]) bichosResult.push(mapaGrupo[grupoExtra]);
+                else bichosResult.push({ nome: "Estrela", emoji: "⭐", grupo: grupoExtra });
+            }
+            if (bichosResult.length < 4) {
+                let grupoExtra2 = obterGrupoPorMilhar(milharNum + 99);
+                if (!gruposSet.has(grupoExtra2) && bichosResult.length < 4 && mapaGrupo[grupoExtra2]) {
+                    bichosResult.push(mapaGrupo[grupoExtra2]);
+                }
+            }
+        }
+        
+        // Garantir máximo 4 bichos (TNF clássico = até 4 bichos fortes)
+        return bichosResult.slice(0, 4);
+    }
+
+    // Função principal de renderização com layout chamativo e colorido
+    function gerarPalpiteTNF() {
+        let inputMilhar = document.getElementById("milhar");
+        let milharValue = inputMilhar.value.trim();
+        
+        if (milharValue === "") {
+            alert("✨ Digite uma milhar de 4 dígitos ✨\nExemplo: 1234");
+            return;
+        }
+        
+        let milharNum = parseInt(milharValue, 10);
+        if (isNaN(milharNum)) {
+            alert("Por favor, digite apenas números para sua milhar da sorte!");
+            return;
+        }
+        
+        if (milharValue.length < 4 && milharValue.length > 0) {
+            // Aceitar milhares com menos de 4 digitos? complementar para fins de grupo (ex: 123 -> 0123)
+            // Vamos apenas corrigir o valor para 4 dígitos fictício? Melhor aviso educado
+            if (milharValue.length < 4 && milharValue.length > 0) {
+                // Permitir, pois a dezena final depende apenas do módulo 100, funciona mesmo com 3 dígitos, mas sugerimos ideal
+                let aviso = "Sua milhar tem menos de 4 dígitos. Para melhor sorte, use 4 dígitos (ex: 0123). Continuando assim mesmo.";
+                console.warn(aviso);
+            }
+        }
+        
+        // Validar se é número e está dentro de um range razoável (apenas para experiência)
+        if (milharNum < 0) milharNum = Math.abs(milharNum);
+        
+        // Gerar bichos exclusivos TNF (no máximo 4)
+        let bichosSorteados = obterBichosUnicosTNF(milharNum);
+        
+        // Formatar milhar exibida com 4 dígitos (lead zeros para estilo)
+        let milharFormatada = Math.abs(milharNum).toString().padStart(4, '0').slice(0,4);
+        
+        // Montar HTML com design colorido e animado
+        let containerResultado = document.getElementById("resultadoPainel");
+        
+        let htmlBichos = `<div style="text-align: center;">
+                            <div class="milhar-destaque">🎰 ${milharFormatada} 🎰</div>
+                            <div class="legenda-bichos">🔥 ${bichosSorteados.length} BICHOS PREMIADOS (TNF) 🔥</div>
+                          </div>`;
+        
+        htmlBichos += `<div class="grid-bichos">`;
+        
+        for (let bicho of bichosSorteados) {
+            htmlBichos += `
+                <div class="card-bicho">
+                    <div class="bicho-emoji">${bicho.emoji}</div>
+                    <div class="bicho-nome">${bicho.nome}</div>
+                    <div class="bicho-grupo">Grupo ${bicho.grupo}</div>
+                </div>
+            `;
+        }
+        
+        // Caso extremo: se por algum motivo nenhum bicho (improvavel), mostrar fallback
+        if (bichosSorteados.length === 0) {
+            htmlBichos += `<div class="card-bicho"><div class="bicho-emoji">🍀</div><div class="bicho-nome">Sorte Extra</div><div class="bicho-grupo">TNF Ativado</div></div>`;
+        }
+        
+        htmlBichos += `</div>`;
+        
+        // Mensagem dinâmica de sorte
+        const frasesSorte = [
+            "🐉 Milhar carregada de energia positiva!", "💎 Jogue com fé e responsabilidade!", "🌟 Bichos fortes para o seu palpite!", 
+            "✨ Estratégia TNF: variações + grupo por dezena", "🎯 Foco e sorte! Boa milhar!", "🍀 Palpite registrado com sucesso!"
+        ];
+        let fraseAleatoria = frasesSorte[Math.floor(Math.random() * frasesSorte.length)];
+        
+        htmlBichos += `<div class="mensagem-fortune">⭐ ${fraseAleatoria} ⭐<br>
+        🔥 Variações: ${milharFormatada} | +1 | -1 | Espelho 🔥</div>`;
+        
+        containerResultado.innerHTML = htmlBichos;
+        
+        // efeito sutil de "atualização" (pequeno flash)
+        containerResultado.style.transform = "scale(0.99)";
+        setTimeout(() => { if(containerResultado) containerResultado.style.transform = "scale(1)"; }, 120);
+    }
+    
+    // Evento de tecla Enter para gerar palpite com mais fluidez
+    document.addEventListener("DOMContentLoaded", () => {
+        const inputMilhar = document.getElementById("milhar");
+        inputMilhar.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                gerarPalpiteTNF();
+            }
+        });
+        
+        // Gerar um palpite inicial bonito para demonstração (exemplo padrão 5713)
+        // Mas não queremos sobrecarregar, exibimos o estado com placeholder visual mas sem gerar automaticamente? 
+        // Vamos gerar um exemplo com a milhar padrão 5713 para ficar vibrante logo ao abrir
+        setTimeout(() => {
+            // carrega um exemplo interativo com valor já existente no campo (input possui value="5713")
+            let valorAtual = document.getElementById("milhar").value;
+            if(valorAtual === "5713") {
+                gerarPalpiteTNF();
+            }
+        }, 100);
+    });
+</script>
+</body>
+</html>
